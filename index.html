@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo: Como Jogar Minecraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --minecraft-green: #5D8C47;
+            --minecraft-dark: #3D5A2F;
+            --minecraft-brown: #8B7355;
+            --minecraft-dirt: #59442F;
+            --minecraft-sky: #87CEEB;
+            --minecraft-night: #1a1a2e;
+            --minecraft-stone: #7D7D7D;
+            --diamond: #00CED1;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Pixel Art Background Animation */
+        .pixel-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, #5D8C47 2px, #5D8C47 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, #5D8C47 2px, #5D8C47 4px);
+            background-size: 40px 40px;
+            animation: scrollBg 20s linear infinite;
+        }
+
+        @keyframes scrollBg {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(93,140,71,0.9) 0%, rgba(61,90,47,0.95) 100%);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 4px solid var(--minecraft-dirt);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'VT323', monospace;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 4px 4px 0px #3D5A2F, 8px 8px 0px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--minecraft-dirt);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #1a1a2e 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'VT323', monospace;
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(93,140,71,0.8);
+            background: linear-gradient(45deg, #fff, #5D8C47, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--minecraft-green);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 4px solid var(--minecraft-dark);
+            box-shadow: 0 6px 0 var(--minecraft-dark), 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(2px);
+            box-shadow: 0 4px 0 var(--minecraft-dark), 0 6px 10px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 var(--minecraft-dark);
+        }
+
+        /* Floating Blocks Animation */
+        .floating-blocks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .block {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.3;
+            animation: floatBlock 15s infinite ease-in-out;
+        }
+
+        .block:nth-child(1) { background: var(--minecraft-green); left: 10%; animation-delay: 0s; }
+        .block:nth-child(2) { background: var(--minecraft-brown); left: 30%; animation-delay: 2s; }
+        .block:nth-child(3) { background: var(--minecraft-stone); left: 50%; animation-delay: 4s; }
+        .block:nth-child(4) { background: var(--diamond); left: 70%; animation-delay: 6s; }
+        .block:nth-child(5) { background: var(--gold); left: 90%; animation-delay: 8s; }
+
+        @keyframes floatBlock {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .section-number {
+            font-family: 'VT323', monospace;
+            font-size: 4rem;
+            color: var(--minecraft-green);
+            text-shadow: 3px 3px 0 var(--minecraft-dark);
+            line-height: 1;
+        }
+
+        .section h2 {
+            font-family: 'VT323', monospace;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .section-content {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(93,140,71,0.3);
+            border-radius: 8px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-card {
+            background: rgba(0,0,0,0.3);
+            border: 2px solid var(--minecraft-stone);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--minecraft-green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--minecraft-green);
+            box-shadow: 0 10px 20px rgba(93,140,71,0.2);
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+        }
+
+        .crafting-recipe {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #555;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-family: 'VT323', monospace;
+            text-align: center;
+            position: relative;
+        }
+
+        .crafting-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 40px);
+            gap: 4px;
+            margin: 0 auto;
+            width: fit-content;
+            background: #C6C6C6;
+            padding: 8px;
+            border: 4px solid #555;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .crafting-cell {
+            width: 40px;
+            height: 40px;
+            background: #8B8B8B;
+            border: 2px solid #373737;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .crafting-cell.filled {
+            background: var(--minecraft-brown);
+            border-color: var(--minecraft-dirt);
+        }
+
+        .crafting-arrow {
+            font-size: 2rem;
+            margin: 0 1rem;
+            color: var(--gold);
+        }
+
+        .crafting-result {
+            width: 50px;
+            height: 50px;
+            background: var(--minecraft-green);
+            border: 4px solid var(--minecraft-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0.05) 100%);
+            border-left: 4px solid var(--gold);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box::before {
+            content: '💡 DICA: ';
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255,0,0,0.1) 0%, rgba(255,0,0,0.05) 100%);
+            border-left: 4px solid #ff4444;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box::before {
+            content: '⚠️ CUIDADO: ';
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        /* Image styling */
+        .guide-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border: 4px solid var(--minecraft-stone);
+            border-radius: 8px;
+            margin: 1rem auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .guide-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-caption {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--minecraft-green), var(--diamond));
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px var(--minecraft-green);
+        }
+
+        /* Interactive Checklist */
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .checklist li::before {
+            content: '⬜';
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .checklist li.checked {
+            background: rgba(93,140,71,0.2);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .checklist li.checked::before {
+            content: '✅';
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.5);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 4px solid var(--minecraft-green);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--minecraft-green);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Night mode toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--minecraft-green);
+            border: 4px solid var(--minecraft-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 0 var(--minecraft-dark), 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+            z-index: 999;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--minecraft-dark), 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .theme-toggle:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 var(--minecraft-dark);
+        }
+
+        /* Day mode styles */
+        body.day-mode {
+            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 100%);
+            color: #333;
+        }
+
+        body.day-mode .section-content {
+            background: rgba(255,255,255,0.8);
+            border-color: var(--minecraft-green);
+            color: #333;
+        }
+
+        body.day-mode .step-card {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        body.day-mode .hero h1 {
+            background: linear-gradient(45deg, #3D5A2F, #5D8C47, #3D5A2F);
+            -webkit-background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-bg"></div>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">⛏️ MINECRAFT GUIDE</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#primeiros-passos">Primeiros Passos</a></li>
+                    <li><a href="#crafting">Crafting</a></li>
+                    <li><a href="#mineracao">Mineração</a></li>
+                    <li><a href="#construcao">Construção</a></li>
+                    <li><a href="#avancado">Avançado</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="floating-blocks">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+        <div class="hero-content">
+            <h1>SURVIVA E PROSPERE</h1>
+            <p>Domine o mundo blocky do Minecraft com nosso guia completo passo a passo. Do primeiro dia à conquista do Ender Dragon!</p>
+            <a href="#primeiros-passos" class="cta-button">Começar Aventura</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- Seção 1: Primeiros Passos -->
+        <section class="section" id="primeiros-passos">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Primeiros Passos - Sobrevivendo ao Primeiro Dia</h2>
+            </div>
+            <div class="section-content">
+                <p>O primeiro dia no Minecraft é crucial. Você tem cerca de 10 minutos antes que monstros comecem a spawnar. Siga estes passos:</p>
+                
+                <div class="step-grid">
+                    <div class="step-card">
+                        <h3>🌳 Passo 1: Colete Madeira</h3>
+                        <p>Encontre uma árvore e quebre o tronco com o punho (botão esquerdo do mouse). Colete pelo menos 10-15 blocos de madeira.</p>
+                    </div>
+                    <div class="step-card">
+                        <h3>📋 Passo 2: Crafting Básico</h3>
+                        <p>Pressione <strong>E</strong> para abrir o inventário. Coloque madeira na grade de crafting para criar <strong>Planks</strong> (tábuas).</p>
+                    </div>
+                    <div class="step-card">
+                        <h3>⛏️ Passo 3: Ferramentas de Pedra</h3>
+                        <p>Crie uma <strong>Crafting Table</strong> e depois uma <strong>Picareta de Madeira</strong>. Use-a para minerar 11 blocos de pedra (cobblestone).</p>
+                    </div>
+                </div>
+
+                <div class="crafting-recipe">
+                    <p><strong>Receita: Crafting Table</strong></p>
+                    <div style="display: flex; align-items: cen
